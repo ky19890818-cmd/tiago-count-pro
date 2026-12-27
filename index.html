@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="TIAGO COUNT PRO" />
+  <title>TIAGO COUNT PRO</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- タイトル画面（スプラッシュ画面） -->
+  <div id="splash-screen" class="splash-screen">
+    <div class="splash-content">
+      <img
+        id="splash-mascot"
+        src="mascot.gif"
+        alt="TIAGO COUNT PRO"
+        class="splash-mascot"
+        onerror="this.style.display='none'; document.getElementById('splash-fallback').style.display='flex';"
+      />
+      <div id="splash-fallback" class="splash-fallback" style="display: none;">
+        <div class="fallback-badge">TCP</div>
+        <h1 class="fallback-title">TIAGO COUNT PRO</h1>
+        <p class="fallback-sub">在庫カウント専用アプリ</p>
+      </div>
+      <p class="splash-tap-hint">タップして開始</p>
+    </div>
+  </div>
+
+  <!-- メイン画面 -->
+  <div id="app" class="app hidden">
+    <header class="app-header">
+      <div class="header-top">
+        <h1 class="app-title">TIAGO COUNT PRO</h1>
+        <span id="save-status" class="save-status">保存済</span>
+      </div>
+      <nav class="tab-nav" aria-label="メニュー切替">
+        <button class="tab-btn active" data-tab="count">カウント</button>
+        <button class="tab-btn" data-tab="summary">集計</button>
+        <button class="tab-btn" data-tab="data">出力・設定</button>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <!-- タブ1: カウント画面 -->
+      <section id="tab-count" class="tab-panel active">
+        <div class="category-selector" role="tablist" aria-label="種類を選択">
+          <button class="cat-chip active" data-category="Pスラ">Pスラ</button>
+          <button class="cat-chip" data-category="Sスラ">Sスラ</button>
+          <button class="cat-chip" data-category="Pシャ">Pシャ</button>
+          <button class="cat-chip" data-category="Sシャ">Sシャ</button>
+        </div>
+
+        <div id="count-cards" class="count-cards">
+          <!-- JavaScriptで3区分（流動品・保留品・単品）を描画 -->
+        </div>
+
+        <!-- 選択中カテゴリの小計バー -->
+        <div class="mini-subtotal-bar">
+          <span id="current-cat-label">Pスラ 合計</span>
+          <strong id="current-cat-total">0</strong>
+        </div>
+      </section>
+
+      <!-- タブ2: 集計画面 -->
+      <section id="tab-summary" class="tab-panel">
+        <div class="card">
+          <h2 class="section-title">種類別の合計</h2>
+          <div class="summary-grid" id="summary-by-category">
+            <!-- JavaScriptで描画 -->
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title">区分別の合計</h2>
+          <div class="summary-grid" id="summary-by-type">
+            <!-- JavaScriptで描画 -->
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title">全12項目の一覧</h2>
+          <div class="table-wrap">
+            <table class="summary-table">
+              <thead>
+                <tr>
+                  <th>種類</th>
+                  <th>流動品</th>
+                  <th>保留品</th>
+                  <th>単品</th>
+                  <th>合計</th>
+                </tr>
+              </thead>
+              <tbody id="summary-matrix-body">
+                <!-- JavaScriptで描画 -->
+              </tbody>
+            </table>
+          </div>
+          <p class="note-text">※ 全在庫の総合計は表示しない設定です。</p>
+        </div>
+      </section>
+
+      <!-- タブ3: 出力・設定画面 -->
+      <section id="tab-data" class="tab-panel">
+        <div class="card">
+          <h2 class="section-title">CSV出力（Excel対応）</h2>
+          <p class="card-desc">現在の12項目と各種合計を、Excelで文字化けしない形式（UTF-8 BOM付きCSV）でダウンロードします。</p>
+          <button id="btn-export-csv" class="btn btn-primary btn-block">CSVをダウンロード</button>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title">バックアップと復元</h2>
+          <p class="card-desc">データをJSONファイルとして端末に保存（バックアップ）したり、以前保存したファイルから復元したりできます。</p>
+          <div class="btn-group-vertical">
+            <button id="btn-backup" class="btn btn-secondary btn-block">バックアップを保存 (.json)</button>
+            <label class="btn btn-outline btn-block file-label">
+              バックアップから復元
+              <input id="input-restore" type="file" accept=".json,application/json" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title">データ管理</h2>
+          <p class="card-desc">最終保存日時: <span id="last-updated">-</span></p>
+          <button id="btn-reset-all" class="btn btn-danger btn-block">全項目を0にリセット</button>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title">アプリ情報</h2>
+          <p class="card-desc">アプリ名: TIAGO COUNT PRO<br />バージョン: 1.0.0<br />保存先: この端末内（オフライン対応・外部送信なし）</p>
+          <button id="btn-show-title" class="btn btn-outline btn-block">タイトル画面をもう一度見る</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 訂正モーダル（入力） -->
+  <div id="modal-edit" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-edit-title">
+    <div class="modal-box">
+      <h3 id="modal-edit-title" class="modal-title">累計数量の訂正</h3>
+      <p id="modal-edit-target" class="modal-target"></p>
+      <p class="modal-current">現在の累計: <strong id="modal-edit-current">0</strong></p>
+      <label for="modal-edit-input" class="input-label">正しい累計数量（整数）を入力</label>
+      <input id="modal-edit-input" type="number" inputmode="numeric" pattern="[0-9]*" min="0" step="1" class="number-input modal-input" placeholder="0" />
+      <div class="modal-actions">
+        <button id="btn-edit-cancel" class="btn btn-outline">キャンセル</button>
+        <button id="btn-edit-next" class="btn btn-primary">確認へ進む</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 訂正モーダル（確認） -->
+  <div id="modal-confirm" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-confirm-title">
+    <div class="modal-box">
+      <h3 id="modal-confirm-title" class="modal-title">訂正内容の確認</h3>
+      <p id="modal-confirm-target" class="modal-target"></p>
+      <div class="confirm-diff">
+        <div>
+          <span class="diff-label">変更前</span>
+          <strong id="confirm-old-val" class="diff-old">0</strong>
+        </div>
+        <span class="diff-arrow">→</span>
+        <div>
+          <span class="diff-label">変更後</span>
+          <strong id="confirm-new-val" class="diff-new">0</strong>
+        </div>
+      </div>
+      <p class="confirm-warning">この内容で累計数量を上書きします。よろしいですか？</p>
+      <div class="modal-actions">
+        <button id="btn-confirm-back" class="btn btn-outline">戻る</button>
+        <button id="btn-confirm-apply" class="btn btn-danger">訂正を確定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- トースト通知 -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
