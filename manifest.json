@@ -1,0 +1,23 @@
+{
+  "name": "TIAGO COUNT PRO",
+  "short_name": "TIAGO COUNT",
+  "description": "Android対応・オフライン動作の在庫カウント専用アプリ",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eff6ff",
+  "theme_color": "#1e3a8a",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
