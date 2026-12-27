@@ -1,12 +1,11 @@
-const CACHE_NAME = "tiago-count-pro-cache-v1";
+const CACHE_NAME = "tiago-count-pro-cache-v2";
 const ASSETS = [
   "./",
   "./index.html",
   "./style.css",
   "./app.js",
   "./manifest.json",
-  "./mascot.gif",
-  "./icon-192.png"
+  "./file_000000008f7892098efda0041439bb8c.gif"
 ];
 
 self.addEventListener("install", (event) => {
